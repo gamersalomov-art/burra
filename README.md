@@ -1,6 +1,6 @@
-# Burra
+# Burra va durak
 
-2, 3 yoki 4 kishilik (2 ga 2) burra karta o'yini. Kompyuterga (Bobo, Buvi, Amaki) qarshi yoki do'stlar bilan stol kodi orqali o'ynaladi.
+2, 3 yoki 4 kishilik (2 ga 2) karta o'yinlari: burra (6 yoki 4 karta) va durak (podkidnoy yoki perevodnoy). Kompyuterga (Bobo, Buvi, Amaki) qarshi yoki do'stlar bilan stol kodi orqali o'ynaladi.
 
 O'yin: https://gamersalomov-art.github.io/burra/
 
