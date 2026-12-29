@@ -82,7 +82,7 @@ select{font-family:inherit;font-size:16px;min-height:44px;border-radius:8px;bord
 </main>
 <dialog id="menu"><div id="mbody"></div></dialog>
 <dialog id="dlg"><h2 tabindex="-1" autofocus style="outline:0">Qoidalar</h2>
-<ul><li>36 ta karta, har kimga 6 tadan. Koloda tagidagi ochiq karta zotni ko'rsatadi.</li>
+<ul><li>36 ta karta, har kimga 6 tadan. Koloda tagidagi ochiq karta zotni ko'rsatadi. Har yangi qo'lda zot boshqa mastga almashadi.</li>
 <li>Kuchi: 6, 7, 8, 9, J (valet), Q (dama), K (qirol), 10, A (tuz). Eng kuchlisi tuz. Zot kartalar sariq rangda.</li>
 <li>Ochko: A 11, 10 lik 10, K 4, Q 3, J 2, qolganlari 0. Jami 120. Kim qancha yig'gani qo'l tugaganda ko'rinadi.</li>
 <li>Kartani o'sha mastning kattasi yoki zot bilan urasan. Ura olmasang yoki urging kelmasa, yotasan, ya'ni shuncha karta tashlaysan.</li>
@@ -121,9 +121,13 @@ const fine=(g,p)=>even(g)?0:rate(g.n,pts(g,p),took(g,p));
 // Shu yurishda yotgan odam endi ura olmaydi, faqat yotadi
 const lying=(g,p)=>g.tosses.some(x=>x.p===p);
 // stock[0] - ochiq zot, oxirida olinadi. pub - hammaga ma'lum qo'ldagi kartalar. tosses - tashlangan kartalar
-function deal(rules,leader,n=2){
-  const d=shuffle([...ALL]),z=()=>Array(n).fill(0),g={n,rules:{...rules},hands:z().map(()=>d.splice(0,6)),stock:d,trump:suit(d[0]),pts:z(),took:z(),leader,pile:[],tosses:[],turn:leader,last:leader,burra:-1,phase:'lead',played:[],pub:z().map(()=>[]),win:null};
+// old - oldingi qo'lning zoti: yangi qo'lda zot boshqa mastdan bo'ladi
+function deal(rules,leader,n=2,old=-1){
+  const d=shuffle([...ALL]),z=()=>Array(n).fill(0),b=n*6;
+  if(suit(d[b])===old){const i=pickIndex(d,b,old);[d[b],d[i]]=[d[i],d[b]]}
+  const g={n,rules:{...rules},hands:z().map(()=>d.splice(0,6)),stock:d,trump:suit(d[0]),pts:z(),took:z(),leader,pile:[],tosses:[],turn:leader,last:leader,burra:-1,phase:'lead',played:[],pub:z().map(()=>[]),win:null};
   burra(g);return g}
+const pickIndex=(d,b,old)=>{const a=[];for(let i=b+1;i<d.length;i++)if(suit(d[i])!==old)a.push(i);return a[Math.random()*a.length|0]};
 // Burra: qo'lida 6 ta zot bo'lgan odam yuradi
 function burra(g){g.burra=g.hands.findIndex(h=>h.length===6&&h.every(c=>suit(c)===g.trump));if(g.burra>=0)g.leader=g.burra;g.turn=g.leader}
 const top=g=>g.pile[g.pile.length-1];
@@ -311,7 +315,7 @@ function step(){ // Holatni saqlash, hammaga yuborish va keyingi avtomatik qadam
 const matchOver=()=>G.pen.some(x=>x>=LIMIT);
 function finish(){const g=G.g;g.pts.forEach((_,p)=>G.pen[p]+=fine(g,p));if(matchOver())G.pen.forEach((x,p)=>{if(x<LIMIT)G.games[p]++});
   G.say=G.seats.map((s,p)=>s.kind!=='bot'?'':even(g)?'Teng keldik!':fine(g,p)?'Attang!':g.n===4?'Yutdik!':"Tajriba-da, bolam!")}
-function nextHand(){if(G.g.phase!=='over')return;if(matchOver())G.pen=G.pen.map(()=>0);const f=Math.max(0,G.g.win);G.g=deal(opt,f,G.g.n);G.say=G.say.map(()=>'');if(G.seats[f].kind==='bot')G.say[f]='Endi men boshlayman.';burraSay();sel=[];seen=new Set();step()}
+function nextHand(){if(G.g.phase!=='over')return;if(matchOver())G.pen=G.pen.map(()=>0);const f=Math.max(0,G.g.win);G.g=deal(opt,f,G.g.n,G.g.trump);G.say=G.say.map(()=>'');if(G.seats[f].kind==='bot')G.say[f]='Endi men boshlayman.';burraSay();sel=[];seen=new Set();step()}
 function start(t){G=t;sel=[];seen=new Set();burraSay();step()}
 
 /* ---- Do'stlar bilan: stol egasining qurilmasi o'yinni yuritadi, qolganlar unga to'g'ridan-to'g'ri ulanadi (PeerJS) ---- */
