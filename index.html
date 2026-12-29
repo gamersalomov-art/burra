@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
 <title>Burra karta o'yini</title>
-<meta name="claude:search" content="Burra (bura) karta o'yini: 2 yoki 3 kishi 36 talik karta bilan o'ynaydi, kompyuterga (Bobo va Buvi) qarshi yoki do'stlar bilan lobby orqali. Olti tadan karta, zot (kozir), jarimasi 24 ga yetgan partiyani yutqazadi. Qizil suzani ustida oq kartalar. A trick-taking card game for two or three players, in Uzbek.">
+<meta name="claude:search" content="Burra (bura) karta o'yini: 2, 3 yoki 4 kishi (2 ga 2) 36 talik karta bilan o'ynaydi, kompyuterga (Bobo, Buvi, Amaki) qarshi yoki do'stlar bilan lobby orqali. Olti tadan karta, zot (kozir), jarimasi 24 ga yetgan partiyani yutqazadi. Qizil suzani ustida oq kartalar. A trick-taking card game for two to four players, in Uzbek.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Yeseva+One&display=swap">
 <style>
 :root{color-scheme:dark;--cloth:#8e1530;--deep:#5e0b20;--cream:#fff6e6;--ink:#2a0d14;--teal:#0fa39a;--gold:#ffc44d;--red:#c8102e;
- --w:min(14.2vw,12.2vh,98px);--h:calc(var(--w)*1.42)}
+ --w:min(24vw,14vh,112px);--h:calc(var(--w)*1.42)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--cloth);color:var(--cream);font:16px/1.45 "Golos Text",system-ui,sans-serif;overflow-x:clip}
@@ -30,16 +30,16 @@ button:disabled{opacity:.45;cursor:default}
 .bar{position:relative;flex:1;max-width:300px;height:12px;border-radius:6px;background:var(--deep)}
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--teal)}
 .bar::after{content:"";position:absolute;left:var(--cut);top:-4px;bottom:-4px;width:3px;background:var(--gold)}
-.bot{display:flex}.bot .c{width:calc(var(--w)*.5);height:calc(var(--h)*.5);margin-left:calc(var(--w)*-.27)}.bot .c:first-child{margin-left:0}
-#mid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;min-height:calc(var(--h)*1.75)}
-#deck{position:relative;width:calc(var(--h)*1.12);height:calc(var(--h)*1.3)}
+.bot{display:flex}.bot{--w:min(7vw,6vh,46px);--h:calc(var(--w)*1.42)}.bot .c{margin-left:calc(var(--w)*-.55)}.n4 .bot{--w:min(5.4vw,4.4vh,38px);--h:calc(var(--w)*1.42)}.n4 .bot .c{margin-left:calc(var(--w)*-.62)}.bot .c:first-child{margin-left:0}
+#mid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;min-height:calc(var(--h)*1.6)}
+#deck{--w:min(17vw,10vh,84px);--h:calc(var(--w)*1.42);position:relative;width:calc(var(--h)*1.12);height:calc(var(--h)*1.3)}
 #deck .c{position:absolute;left:0;top:0}
 #deck .shown{transform:rotate(90deg);left:calc(var(--h)*.27);top:calc(var(--h)*.02)}
 #deck p{position:absolute;bottom:0;margin:0;font-size:14px;white-space:nowrap}
 #deck .suit{width:calc(var(--w)*.8);position:absolute;left:0;top:10px;background:var(--cream);border-radius:50%;padding:12px}
 #table{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;align-items:center}
-.cols{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center}
-.toss{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center}.toss small{font-size:14px}.toss>div>div{display:flex;gap:4px}.toss .c{width:calc(var(--w)*.55);height:calc(var(--h)*.55)}
+.cols{display:flex;gap:8px;justify-content:center;max-width:100%}.cols .pair{flex:0 1 var(--w)}.cols .pair:last-child{flex-shrink:0}
+.toss{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center}.toss small{font-size:14px}.toss>div>div{display:flex;gap:4px}.toss .c{width:calc(var(--w)*.6);height:calc(var(--h)*.6)}
 #end table{margin:4px auto 12px;border-collapse:collapse;font-variant-numeric:tabular-nums}#end td,#end th{padding:3px 12px;text-align:right;font-weight:500}#end td:first-child{text-align:left}
 #mine{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}#mine .sc{flex:1}
 #mbody .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}#mbody .face{width:36px}#mbody button,.btn{display:inline-flex;align-items:center;gap:8px}
@@ -49,16 +49,14 @@ button:disabled{opacity:.45;cursor:default}
 #mbody .seats{list-style:none;padding:0;margin:14px 0}.seats li{display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid #2a0d1433}.seats span{flex:1}.empty{opacity:.7}
 .pair{position:relative;width:var(--w);}
 .pair .c{position:absolute;top:0}
-@media(max-width:700px){.cols.n3 .pair{margin-right:calc(var(--w)*-.2)}}
-.cols.n4 .pair,.cols.n5 .pair,.cols.n6 .pair{margin-right:calc(var(--w)*-.35)}
 #end{text-align:center}#end h2{font:400 clamp(32px,7vw,50px)/1.05 "Yeseva One",Georgia,serif;margin:0 0 4px}#end p{margin:0 0 12px}
 .c{display:block;width:var(--w);height:var(--h);border-radius:calc(var(--w)*.1);background:#fffdf8;box-shadow:0 2px 5px #2a0d1488;padding:0;flex:none;min-height:0;overflow:hidden}
 .c svg{display:block;width:100%;height:100%}
 .pop{animation:pop .28s ease-out}@keyframes pop{from{translate:0 30px;opacity:0}}
 #msg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;min-height:44px}
 #msg p{margin:0 6px 0 0;font-weight:500}
-#hand{display:flex;justify-content:center;gap:min(1vw,8px);padding-top:14px;min-height:calc(var(--h) + 14px)}
-#hand .c{transition:transform .15s}#hand .c.on{transform:translateY(-14px);box-shadow:0 0 0 4px var(--gold)}
+#hand{display:flex;justify-content:center;padding-top:14px;min-height:calc(var(--h) + 14px)}
+#hand .c{margin-left:min(8px,calc((100vw - 32px - var(--w))/5 - var(--w)));box-shadow:-2px 1px 5px #2a0d1477}#hand .c:first-child{margin-left:0}#hand .c{transition:transform .15s}#hand .c.on{transform:translateY(-14px);box-shadow:0 0 0 4px var(--gold)}
 dialog{max-width:560px;width:calc(100% - 32px);max-height:88vh;overflow:auto;border:0;border-radius:16px;background:var(--cream);color:var(--ink);padding:22px}
 dialog::backdrop{background:#2a0d14bb}
 dialog h2{font:400 28px/1.1 "Yeseva One",Georgia,serif;margin:0 0 10px}dialog h3{margin:18px 0 4px;font-size:17px}
@@ -67,7 +65,9 @@ label{display:flex;gap:12px;align-items:center;min-height:44px;padding-block:6px
 input{width:22px;height:22px;accent-color:#0b7f78;flex:none}
 select{font-family:inherit;font-size:16px;min-height:44px;border-radius:8px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:0 10px}
 @media(max-width:560px){main{padding-inline:16px}header button{padding:8px 11px}}
-.three{--w:min(14.2vw,10.4vh,92px);--h:calc(var(--w)*1.42);gap:6px}.three #mid{min-height:calc(var(--h)*1.8)}
+.three{--w:min(24vw,12.6vh,104px);--h:calc(var(--w)*1.42);gap:6px}.three #mid{min-height:calc(var(--h)*1.6)}
+#opps.n4{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.n4 .who{gap:3px 6px;grid-template-columns:auto minmax(0,1fr)}.n4 .who .bot{grid-row:auto;grid-column:2}.n4 .who .id{grid-column:2;line-height:1.2}.n4 .who .say{grid-column:1/-1;font-size:14px;padding:4px 9px;min-height:29px}.n4 .face{width:clamp(38px,6.5vh,64px)}.n4 .id .sc{display:none}.n4 .id strong{display:block;font-size:16px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.n4 .id span{font-size:14px}
+.c.z{background:#ffe9a8}
 @media(min-width:701px){.n3 .who .say{grid-column:3;grid-row:1/span 2}.n3 .who{grid-template-columns:auto auto minmax(0,1fr)}.n3 .who .bot,.n3 .who .id{grid-column:2}}
 @media(max-width:560px){#hand{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -83,15 +83,17 @@ select{font-family:inherit;font-size:16px;min-height:44px;border-radius:8px;bord
 <dialog id="menu"><div id="mbody"></div></dialog>
 <dialog id="dlg"><h2 tabindex="-1" autofocus style="outline:0">Qoidalar</h2>
 <ul><li>36 ta karta, har kimga 6 tadan. Koloda tagidagi ochiq karta zotni ko'rsatadi.</li>
-<li>Kuchi: 6, 7, 8, 9, J, Q, K, 10, A. Eng kuchlisi A (tuz).</li>
+<li>Kuchi: 6, 7, 8, 9, J (valet), Q (dama), K (qirol), 10, A (tuz). Eng kuchlisi tuz. Zot kartalar sariq rangda.</li>
 <li>Ochko: A 11, 10 lik 10, K 4, Q 3, J 2, qolganlari 0. Jami 120. Kim qancha yig'gani qo'l tugaganda ko'rinadi.</li>
-<li>Kartani o'sha mastning kattasi yoki zot bilan urasan. Ura olmasang yoki urging kelmasa, shuncha karta tashlaysan.</li>
-<li>3 kishi o'ynasa, navbat aylanadi: har biri stoldagi eng oxirgi urgan kartani uradi yoki shuncha karta tashlaydi.</li>
-<li>Raqib ursa, sen uning kartasini qaytarib urishing mumkin, u ham yana uradi yoki yana shuncha karta tashlaydi. Kartalar oxirgi urgan odamga ketadi.</li>
+<li>Kartani o'sha mastning kattasi yoki zot bilan urasan. Ura olmasang yoki urging kelmasa, yotasan, ya'ni shuncha karta tashlaysan.</li>
+<li>Yotgan odam o'sha yurishda qaytib ura olmaydi, faqat yotadi.</li>
+<li>3 yoki 4 kishi o'ynasa, navbat aylanadi: har biri stoldagi eng oxirgi urgan kartani uradi yoki shuncha karta tashlaydi.</li>
+<li>Raqib ursa, sen uning kartasini qaytarib urishing mumkin, u ham yana uradi yoki yotadi. Kartalar oxirgi urgan odamga ketadi.</li>
 <li>Burra: qo'lida 6 ta zot yig'ilgan odam navbatsiz yuradi va hammasini birdan tashlasa bo'ladi.</li>
 <li>Kartalarni olgan odam kolodadan birinchi tortadi va keyingi yurishni qiladi.</li>
-<li>2 kishi o'ynasa, 60 ochkodan ko'p yig'gan yutadi. 3 kishi o'ynasa, 40 dan ko'p yig'gan qutuladi. Hammada teng bo'lsa, durang, hech kimga jarima yozilmaydi.</li>
-<li>2 kishida yutqazganga jarima: 40 dan 60 gacha olsa 2, 40 dan kam olsa 4, umuman karta ololmasa 6.</li>
+<li>4 kishi 2 ga 2 o'ynaydi, ro'paradagi odam sheriging. Sheriklarning ochkosi qo'shiladi, jarima ham ikkoviga birga yoziladi.</li>
+<li>2 yoki 4 kishi o'ynasa, 60 ochkodan ko'p yig'gan yutadi. 3 kishi o'ynasa, 40 dan ko'p yig'gan qutuladi. Hammada teng bo'lsa, durang, hech kimga jarima yozilmaydi.</li>
+<li>2 va 4 kishida yutqazganga jarima: 40 dan 60 gacha olsa 2, 40 dan kam olsa 4, umuman karta ololmasa 6.</li>
 <li>3 kishida 40 dan oshmaganlarga jarima: 20 dan 40 gacha olsa 2, 20 dan kam olsa 4, umuman karta ololmasa 6.</li>
 <li>Jarimasi 24 ga yetgan odam partiyani yutqazadi.</li></ul>
 <div id="sets"><h3>Sozlamalar</h3>
@@ -109,10 +111,15 @@ const PT=[0,0,0,0,2,3,4,10,11], suit=c=>c/9|0, rank=c=>c%9, pt=c=>PT[c%9], sum=a
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const ALL=[...Array(36).keys()];
 // Jarima. safe dan ko'p olgan qutuladi, mid..safe 2, mid dan kam 4, umuman karta ololmagan 6. LIMIT ga yetgan partiyani yutqazadi
-const LIMIT=24,FINE={2:{safe:60,mid:40},3:{safe:40,mid:20}};
+const LIMIT=24,FINE={2:{safe:60,mid:40},3:{safe:40,mid:20},4:{safe:60,mid:40}}; // 4 kishi 2 ga 2, ochko jamoaniki
 const rate=(n,x,took)=>x>FINE[n].safe?0:x>=FINE[n].mid?2:took||x?4:6;
-const even=g=>g.pts.every(x=>x===120/g.n);
-const fine=(g,p)=>even(g)?0:rate(g.n,g.pts[p],g.took[p]);
+// 4 kishida ro'paradagi sherik: 0 va 2, 1 va 3
+const mate=(g,a,b)=>a===b||g.n===4&&a%2===b%2;
+const pts=(g,p)=>g.pts.reduce((x,y,i)=>mate(g,i,p)?x+y:x,0),took=(g,p)=>g.took.some((x,i)=>x&&mate(g,i,p));
+const even=g=>g.pts.every((_,p)=>pts(g,p)===(g.n===3?40:60));
+const fine=(g,p)=>even(g)?0:rate(g.n,pts(g,p),took(g,p));
+// Shu yurishda yotgan odam endi ura olmaydi, faqat yotadi
+const lying=(g,p)=>g.tosses.some(x=>x.p===p);
 // stock[0] - ochiq zot, oxirida olinadi. pub - hammaga ma'lum qo'ldagi kartalar. tosses - tashlangan kartalar
 function deal(rules,leader,n=2){
   const d=shuffle([...ALL]),z=()=>Array(n).fill(0),g={n,rules:{...rules},hands:z().map(()=>d.splice(0,6)),stock:d,trump:suit(d[0]),pts:z(),took:z(),leader,pile:[],tosses:[],turn:leader,last:leader,burra:-1,phase:'lead',played:[],pub:z().map(()=>[]),win:null};
@@ -143,15 +150,15 @@ function playResp(g,cs,beat){const p=g.turn;put(g,p,cs);
   else if(p===g.leader){g.phase='show';return}
   else g.tosses=[...g.tosses,{p,cs}];
   g.turn=(p+1)%g.n;
-  if(g.turn===g.leader&&(g.last===g.leader||!g.rules.back||!wins(g,g.leader).length))g.phase='show'}
+  if(g.turn===g.leader&&(mate(g,g.last,g.leader)||!g.rules.back||!wins(g,g.leader).length))g.phase='show'}
 const onTable=g=>[...g.pile.flat(),...g.tosses.flatMap(x=>x.cs)];
-function end(g){g.phase='over';g.win=even(g)?-1:g.pts.indexOf(Math.max(...g.pts))}
+function end(g){g.phase='over';const a=g.pts.map((_,p)=>pts(g,p)*1000+g.pts[p]);g.win=even(g)?-1:a.indexOf(Math.max(...a))}
 function settle(g){
   const w=g.last,t=onTable(g),n=g.n;g.pts[w]+=sum(t);g.took[w]++;g.played.push(...t);
   g.pile=[];g.tosses=[];g.leader=g.turn=w;g.phase='lead';
   // Hammaning jarimasi aniq bo'lguncha o'ynaladi
   const rest=120-g.pts.reduce((a,b)=>a+b,0);
-  if(rest&&g.pts.every((x,p)=>rate(n,x,g.took[p])===rate(n,x+rest,1))){end(g);return}
+  if(rest&&g.pts.every((_,p)=>rate(n,pts(g,p),took(g,p))===rate(n,pts(g,p)+rest,1))){end(g);return}
   for(let p=w;g.stock.length&&g.hands.some(h=>h.length<6);p=(p+1)%n)if(g.hands[p].length<6){const c=g.stock.pop();g.hands[p].push(c);if(!g.stock.length)g.pub[p].push(c)}
   // Odatda hammaning kartasi birga tugaydi. Eski saqlangan o'yinda qolgan karta egasiga yoziladi
   if(g.hands.some(h=>!h.length)){g.hands.forEach((h,p)=>{g.pts[p]+=sum(h);g.played.push(...h);g.hands[p]=[]});end(g);return}
@@ -168,7 +175,10 @@ function quickLead(g){
     for(const o of opts)if(o.length){const v=(late?o.length*3+sum(o)*.2:o.length*3-sum(o)*.7)-(s===t?(late?0:6*o.length):0)+Math.random()*3;if(v>bv){bv=v;best=o}}}
   return best}
 function quickResp(g){
-  const t=g.trump,h=g.hands[g.turn],up=top(g),k=up.length;let best=null,bc=1e9;
+  const t=g.trump,h=g.hands[g.turn],up=top(g),k=up.length,ours=g.turn!==g.leader&&mate(g,g.last,g.turn);let best=null,bc=1e9;
+  // Sherik olayotgan bo'lsa, oxirgi navbatda unga ochkoli karta beradi
+  if(ours)return[(g.turn+1)%g.n===g.leader?[...h].sort((a,b)=>(pt(b)-(suit(b)===t?20:0))-(pt(a)-(suit(a)===t?20:0))).slice(0,k):quickLow(g),false];
+  if(lying(g,g.turn))return[quickLow(g),false];
   if(k===1){for(const c of h)if(beats(c,up[0],t)&&cost(c,t)<bc){bc=cost(c,t);best=[c]}}
   else for(const s of subsets(h))if(s.length===k){const v=total(s,t);if(v<bc&&canBeat(s,up,t)){bc=v;best=s}}
   const low=quickLow(g);
@@ -179,15 +189,15 @@ function rollout(g,me){while(g.phase!=='over'){
     if(g.phase==='lead'){if(canSwap(g,g.leader))swap(g,g.leader);playLead(g,quickLead(g))}
     else if(g.phase==='resp')playResp(g,...quickResp(g));else settle(g)}
   if(even(g))return 0;
-  const f=g.pts.map((_,p)=>fine(g,p)),oth=(f.reduce((a,b)=>a+b,0)-f[me])/(g.n-1);
-  return(f[me]?-40:40)+20*(oth-f[me])+(g.pts[me]-(120-g.pts[me])/(g.n-1))*.15}
+  const f=g.pts.map((_,p)=>fine(g,p)),foes=f.filter((_,p)=>!mate(g,p,me)),mine=pts(g,me);
+  return(f[me]?-40:40)+20*(foes.reduce((a,b)=>a+b,0)/foes.length-f[me])+(mine-(120-mine)/(g.n===3?2:1))*.15}
 // Kompyuter faqat o'zi ko'rgan kartalarni biladi: qolganini tasodifiy taqsimlab, ko'p marta sinab ko'radi
 function think(g,me,ms=400){
   const lead=g.phase==='lead';
   if(g.rules.level==='easy')return lead?[quickLead(g)]:quickResp(g);
   let mv;if(lead)mv=leads(g).map(c=>[c]);
-  else{mv=subsets(g.hands[me]).filter(s=>s.length===top(g).length).map(s=>[s,canBeat(s,top(g),g.trump)]);
-    const cheap=mv.filter(m=>!m[1]).sort((a,b)=>total(a[0],g.trump)-total(b[0],g.trump)).slice(0,g.turn===g.leader?0:7);mv=[...mv.filter(m=>m[1]),...cheap];
+  else{mv=subsets(g.hands[me]).filter(s=>s.length===top(g).length).map(s=>[s,!lying(g,me)&&canBeat(s,top(g),g.trump)]);
+    const cheap=mv.filter(m=>!m[1]).sort((a,b)=>total(a[0],g.trump)-total(b[0],g.trump)).slice(0,g.turn===g.leader?0:g.n===4?20:7);mv=[...mv.filter(m=>m[1]),...cheap];
     mv.push([quickLow(g),false])}
   if(mv.length===1)return mv[0];
   const oth=g.hands.map((_,p)=>p).filter(p=>p!==me);
@@ -204,22 +214,12 @@ const $=i=>document.getElementById(i);
 const RN=['6','7','8','9','J','Q','K','10','A'],SG=['♠','♥','♦','♣'],COL=['#1b1720','#c8102e','#c8102e','#1b1720'];
 const SP=['M10 1C13 6 19 8 19 13a4.3 4.3 0 0 1-7.600 2.800Q11.700 18 14 19H6q2.300-1 2.600-3.200A4.300 4.300 0 0 1 1 13C1 8 7 6 10 1Z','M10 18.500C6 14 1 11 1 6.200A4.700 4.700 0 0 1 10 4.500 4.700 4.700 0 0 1 19 6.200C19 11 14 14 10 18.500Z','M10 .8Q13 6 17.500 10 13 14 10 19.200 7 14 2.500 10 7 6 10 .8Z','M10 1a4.200 4.200 0 0 1 3.600 6.500 4.300 4.300 0 1 1-2.300 7.300Q11.700 18 14 19H6q2.300-1 2.700-4.200A4.300 4.300 0 1 1 6.400 7.500 4.200 4.200 0 0 1 10 1Z'];
 const pip=(s,x,y,z,r=0)=>`<path d="${SP[s]}" fill="${COL[s]}" transform="translate(${x} ${y})${r?' rotate(180)':''} scale(${z/20}) translate(-10 -10)"/>`;
-const LAY={0:[[32,40],[68,40],[32,71],[68,71],[32,102],[68,102]],1:[[32,40],[68,40],[50,55],[32,71],[68,71],[32,102],[68,102]],2:[[32,40],[68,40],[50,55],[32,71],[68,71],[50,87],[32,102],[68,102]],3:[[32,36],[68,36],[32,59],[68,59],[50,71],[32,83],[68,83],[32,106],[68,106]],7:[[32,36],[68,36],[50,47],[32,59],[68,59],[32,83],[68,83],[50,95],[32,106],[68,106]]};
-function figure(r,s){const robe=s===1||s===2?'#c8102e':'#27406e',trim='#ffc44d',hair=r===6?'#6b4a33':'#2a1a1c';
-  const hat=r===6?`<path d="M31 52l-4-22 12 9 11-15 11 15 12-9-4 22z" fill="${trim}"/><path d="M61 39l12-9-4 22h-9z" fill="#e09a22"/><circle cx="50" cy="42" r="3.500" fill="${robe}"/>`
-   :r===5?`<path d="M30 54q0-24 20-24t20 24q-20-9-40 0z" fill="#0fa39a"/><path d="M33 47q17-9 34 0" stroke="${trim}" stroke-width="3" fill="none"/><circle cx="50" cy="32" r="4" fill="${trim}"/>`
-   :`<path d="M31 53l5-18q14-6 28 0l5 18q-19-8-38 0z" fill="#1d1a24"/><path d="M38 47q-2-8 4-9 1 6-4 9zM49 45q-2-8 4-9 1 6-4 9zM60 46q-2-8 4-9 1 6-4 9z" fill="none" stroke="#fff" stroke-width="1.500"/>`;
-  return `<path d="M17 120Q18 88 50 88T83 120Z" fill="${robe}"/><path d="M62 89q21 6 21 31H66z" fill="#0003"/><path d="M43 87l7 33 7-33z" fill="${trim}"/>`
-   +(r===5?`<path d="M31 56q-7 28-3 52M69 56q7 28 3 52" stroke="${hair}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="7 4"/>`:'')
-   +`<path d="M43 78h14v12q-7 5-14 0z" fill="#cf9566"/><ellipse cx="50" cy="66" rx="18" ry="21" fill="#eebb8c"/>`
-   +(r===6?`<path d="M32 65q1 30 18 32 17-2 18-32-7 9-18 8t-18-8z" fill="${hair}"/>`:r===4?`<path d="M41 75q9-5 18 0" stroke="${hair}" stroke-width="3" fill="none" stroke-linecap="round"/>`:'')
-   +`<circle cx="43" cy="63" r="2.200" fill="#2a0d14"/><circle cx="57" cy="63" r="2.200" fill="#2a0d14"/><path d="M38 58q5-3 9 0M53 58q5-3 9 0" stroke="${hair}" stroke-width="2" fill="none"/><path d="M45 79q5 3 10 0" stroke="#c23b3b" stroke-width="2.500" fill="none" stroke-linecap="round"/>`+hat}
-function art(c){const s=suit(c),r=rank(c);
-  const cor=`<text x="13" y="24" text-anchor="middle" font-size="${r===7?20:23}" font-weight="700" fill="${COL[s]}" font-family="Golos Text,Arial,sans-serif" ${r===7?'letter-spacing="-2"':''}>${RN[r]}</text>${pip(s,13,35,14)}`;
-  const mid=r===8?pip(s,50,71,54):r>3&&r<7?figure(r,s):LAY[r].map(([x,y])=>pip(s,x,y,17,y>75)).join('');
-  return `<svg viewBox="0 0 100 142" aria-hidden="true">${mid}${cor}<g transform="rotate(180 50 71)">${r>3&&r<7?pip(s,13,14,14):cor}</g></svg>`}
+// Kartada faqat kattaligi va masti katta qilib yoziladi, rasmli kartada nomi ham bor
+const NAME={4:'Valet',5:'Dama',6:'Qirol',8:'Tuz'};
+function art(c){const s=suit(c),r=rank(c),F='font-family="Golos Text,Arial,sans-serif" font-weight="700"';
+  return `<svg viewBox="0 0 100 142" aria-hidden="true"><text x="${r===7?27:25}" y="41" text-anchor="middle" font-size="${r===7?41:46}" fill="${COL[s]}" ${F} ${r===7?'letter-spacing="-3"':''}>${RN[r]}</text>${pip(s,25,62,30)}${NAME[r]?pip(s,66,84,50)+`<text x="7" y="133" font-size="19" fill="${COL[s]}" ${F}>${NAME[r]}</text>`:pip(s,60,102,62)}</svg>`}
 const BACK=`<span class="c"><svg viewBox="0 0 100 142" aria-hidden="true"><path fill="#0fa39a" d="M0 0h100v142H0z"/><path fill="none" stroke="#fff6e6" stroke-width="3" d="M7 7h86v128H7z"/>${[[50,71,1],[24,30,.45],[76,30,.45],[24,112,.45],[76,112,.45]].map(([x,y,z])=>`<g transform="translate(${x} ${y}) scale(${z})"><path fill="#fff6e6" d="M-24-24h48v48h-48z"/><path fill="#fff6e6" d="M-24-24h48v48h-48z" transform="rotate(45)"/><circle r="19" fill="#c8102e"/><path fill="#ffc44d" d="M-9-9H9V9H-9z"/><path fill="#ffc44d" d="M-9-9H9V9H-9z" transform="rotate(45)"/></g>`).join('')}</svg></span>`;
-const face=(c,k='')=>`<span class="c ${k}" role="img" aria-label="${RN[rank(c)]} ${SG[suit(c)]}">${art(c)}</span>`;
+const face=(c,k='')=>`<span class="c ${k} ${V&&suit(c)===V.trump?'z':''}" role="img" aria-label="${RN[rank(c)]} ${SG[suit(c)]}">${art(c)}</span>`;
 
 // Suzani gullari
 const ros=(x,y,r)=>`<g transform="translate(${x} ${y}) scale(${r/100})"><circle r="100" fill="#5e0b20"/>${[...Array(16)].map((_,i)=>`<path transform="rotate(${i*22.5})" d="M0-62Q15-78 0-97-15-78 0-62Z" fill="#c43a4f"/>`).join('')}<circle r="60" fill="#a81f3c"/>${[...Array(8)].map((_,i)=>`<path transform="rotate(${i*45})" d="M0-20Q22-38 0-56-22-38 0-20Z" fill="#d9883f"/>`).join('')}<circle r="17" fill="#0c7a75"/></g>`;
@@ -227,13 +227,14 @@ $('cloth').innerHTML=`<path fill="#8e1530" d="M0 0h1000v800H0z"/><path d="M60 60
 
 
 const FACES={Bobo:`<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#0fa39a"/><path d="M8 100Q14 74 50 74T92 100Z" fill="#27406e"/><path d="M42 74l8 14 8-14z" fill="#fff6e6"/><ellipse cx="50" cy="52" rx="25" ry="27" fill="#e2a878"/><path d="M62 28q14 10 13 28t-13 22q8-24 0-50z" fill="#c98a5c"/><path d="M25 52q2 40 25 42 23-2 25-42-6 12-12 11-6-5-13-5t-13 5q-6 1-12-11z" fill="#f4f1ea"/><path d="M36 63q7-7 14-2 7-5 14 2-7 4-14 1-7 3-14-1z" fill="#dcd6ca"/><path d="M45 69q5 4 10 0" stroke="#8a3b2a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M49 47q-5 10 1 11" stroke="#b87748" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="40" cy="48" r="2.8" fill="#2a0d14"/><circle cx="60" cy="48" r="2.8" fill="#2a0d14"/><path d="M33 42q7-5 12-1M55 41q6-4 12 1" stroke="#f4f1ea" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M23 36L31 11Q50 3 69 11L77 36Q50 27 23 36Z" fill="#1d1a24"/><path d="M69 11l8 25q-8-3-14-4z" fill="#0e0c13"/><g fill="none" stroke="#fff" stroke-width="2"><path d="M34 26q-4-10 5-11 0 7-5 11zM47 23q-3-10 5-12 1 8-5 12zM60 24q-2-9 6-10 1 7-6 10z"/><path d="M25 32q25-9 50 0" stroke-dasharray="3 3"/></g></svg>`,
-Buvi:`<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#ffc44d"/><path d="M8 100Q14 76 50 76T92 100Z" fill="#0b6f8a"/><path d="M50 8Q84 10 82 52 82 78 66 90L50 82 34 90Q18 78 18 52 16 10 50 8Z" fill="#fff6e6"/><path d="M50 8Q84 10 82 52 82 78 66 90 78 44 50 8Z" fill="#e6d5bd"/><ellipse cx="50" cy="54" rx="22" ry="25" fill="#e2a878"/><path d="M28 46Q34 26 50 26T72 46Q50 32 28 46Z" fill="#c9c3c0"/><g fill="none" stroke="#2a0d14" stroke-width="2.200" stroke-linecap="round"><path d="M37 53q4-4 8 0M55 53q4-4 8 0"/><path d="M36 47q5-3 9-1M55 46q5-2 9 1" stroke="#8f8580"/></g><path d="M49 54q-4 8 1 9" stroke="#b87748" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M42 69q8 6 16 0" stroke="#a8323a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="35" cy="63" r="4" fill="#d9836a"/><circle cx="65" cy="63" r="4" fill="#d9836a"/><g fill="#c8102e"><circle cx="30" cy="25" r="3"/><circle cx="50" cy="16" r="3"/><circle cx="70" cy="25" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="76" cy="44" r="3"/></g></svg>`};
+Buvi:`<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#ffc44d"/><path d="M8 100Q14 76 50 76T92 100Z" fill="#0b6f8a"/><path d="M50 8Q84 10 82 52 82 78 66 90L50 82 34 90Q18 78 18 52 16 10 50 8Z" fill="#fff6e6"/><path d="M50 8Q84 10 82 52 82 78 66 90 78 44 50 8Z" fill="#e6d5bd"/><ellipse cx="50" cy="54" rx="22" ry="25" fill="#e2a878"/><path d="M28 46Q34 26 50 26T72 46Q50 32 28 46Z" fill="#c9c3c0"/><g fill="none" stroke="#2a0d14" stroke-width="2.200" stroke-linecap="round"><path d="M37 53q4-4 8 0M55 53q4-4 8 0"/><path d="M36 47q5-3 9-1M55 46q5-2 9 1" stroke="#8f8580"/></g><path d="M49 54q-4 8 1 9" stroke="#b87748" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M42 69q8 6 16 0" stroke="#a8323a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="35" cy="63" r="4" fill="#d9836a"/><circle cx="65" cy="63" r="4" fill="#d9836a"/><g fill="#c8102e"><circle cx="30" cy="25" r="3"/><circle cx="50" cy="16" r="3"/><circle cx="70" cy="25" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="76" cy="44" r="3"/></g></svg>`,
+Amaki:`<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#d9883f"/><path d="M8 100Q14 76 50 76T92 100Z" fill="#fff6e6"/><path d="M42 76l8 14 8-14z" fill="#c8102e"/><path d="M26 34h48v24H26z" fill="#2a1a1c"/><ellipse cx="50" cy="53" rx="23" ry="27" fill="#d99a6c"/><path d="M24 36L30 14Q50 7 70 14L76 36Q50 28 24 36Z" fill="#0b6f8a"/><path d="M26 33q24-8 48 0" stroke="#ffc44d" stroke-width="3" fill="none"/><path d="M34 45q6-5 12-1M54 44q6-4 12 1" stroke="#2a1a1c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="40" cy="51" r="2.800" fill="#2a0d14"/><circle cx="60" cy="51" r="2.800" fill="#2a0d14"/><path d="M33 66q8-9 17-3 9-6 17 3-8 3-17 0-9 3-17 0z" fill="#2a1a1c"/><path d="M43 73q7 4 14 0" stroke="#8a3b2a" stroke-width="2.500" fill="none" stroke-linecap="round"/></svg>`};
 const HUE=['#0b6f8a','#27406e','#0c7a75'];
 
 const LS=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const KEY='burra2',sv=LS(KEY)||{},opt={group:true,swap:true,back:true,level:'hard',...sv.opt};
 const pick=a=>a[Math.random()*a.length|0];
-const BOTS=['Bobo','Buvi'];
+const BOTS=['Bobo','Buvi','Amaki'];
 // G - shu qurilmada yuritilayotgan o'yin: g - karta holati, seats - o'rindiqlar (0 - shu odam)
 function table(seats){return{seats,g:deal(opt,0,seats.length),pen:seats.map(()=>0),games:seats.map(()=>0),say:seats.map(()=>''),code:null}}
 const solo=n=>{const t=table([{kind:'me',name:'Sen'},...BOTS.slice(0,n-1).map(name=>({kind:'bot',name}))]);t.say[1]='Qani, boshla, bolam!';return t};
@@ -246,44 +247,44 @@ const isGuest=()=>net?.role==='guest';
 
 // Har o'yinchi faqat o'zi ko'rishi mumkin bo'lgan narsani oladi. Ko'rayotgan odam doim 0-o'rinda
 function view(s){const g=G.g,n=g.n,r=p=>p<0?p:(p-s+n)%n,turnAround=a=>a.map((_,i)=>a[(i+s)%n]),over=g.phase==='over';
-  return{n,hand:g.hands[s],counts:turnAround(g.hands.map(h=>h.length)),shown:g.stock.length?g.stock[0]:-1,left:g.stock.length,trump:g.trump,
+  return{n,hand:g.hands[s],counts:turnAround(g.hands.map(h=>h.length)),lying:g.phase==='resp'&&lying(g,s),shown:g.stock.length?g.stock[0]:-1,left:g.stock.length,trump:g.trump,
     pile:g.pile,tosses:g.tosses.map(x=>({p:r(x.p),cs:x.cs})),phase:g.phase,turn:r(g.turn),leader:r(g.leader),last:r(g.last),burra:r(g.burra),group:!!g.rules.group,
     swap:canSwap(g,s),names:turnAround(G.seats.map(x=>x.name)),off:turnAround(G.seats.map(x=>x.kind==='net'&&!x.conn)),say:turnAround(G.say),pen:turnAround(G.pen),games:turnAround(G.games),
-    pts:over?turnAround(g.pts):null,fines:over?turnAround(g.pts.map((_,p)=>fine(g,p))):null}}
+    pts:over?turnAround(g.pts.map((_,p)=>pts(g,p))):null,fines:over?turnAround(g.pts.map((_,p)=>fine(g,p))):null}}
 // Boshqa qurilmadan kelgan holatni tekshirish
-function clean(v){try{const n=v.n===3?3:2,cs=a=>a.filter(c=>Number.isInteger(c)&&c>=0&&c<36),nu=a=>Array.from({length:n},(_,i)=>+a[i]||0),st=(a,m)=>Array.from({length:n},(_,i)=>String(a[i]??'').slice(0,m)),P=x=>[-1,0,1,2].includes(x)?x:0;
+function clean(v){try{const n=[2,3,4].includes(v.n)?v.n:2,cs=a=>a.filter(c=>Number.isInteger(c)&&c>=0&&c<36),nu=a=>Array.from({length:n},(_,i)=>+a[i]||0),st=(a,m)=>Array.from({length:n},(_,i)=>String(a[i]??'').slice(0,m)),P=x=>[-1,0,1,2,3].includes(x)?x:0;
   return{n,hand:cs(v.hand),counts:nu(v.counts).map(x=>Math.min(6,Math.max(0,x|0))),shown:cs([v.shown])[0]??-1,left:+v.left||0,trump:v.trump&3,pile:v.pile.map(cs),tosses:v.tosses.map(x=>({p:P(x.p),cs:cs(x.cs)})),
-    phase:['lead','resp','show','over'].includes(v.phase)?v.phase:'show',turn:P(v.turn),leader:P(v.leader),last:P(v.last),burra:P(v.burra),group:!!v.group,swap:!!v.swap,names:st(v.names,14),off:nu(v.off),say:st(v.say,60),pen:nu(v.pen),games:nu(v.games),pts:v.pts&&nu(v.pts),fines:v.fines&&nu(v.fines)}}catch{return null}}
+    phase:['lead','resp','show','over'].includes(v.phase)?v.phase:'show',turn:P(v.turn),leader:P(v.leader),last:P(v.last),burra:P(v.burra),group:!!v.group,lying:!!v.lying,swap:!!v.swap,names:st(v.names,14),off:nu(v.off),say:st(v.say,60),pen:nu(v.pen),games:nu(v.games),pts:v.pts&&nu(v.pts),fines:v.fines&&nu(v.fines)}}catch{return null}}
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const avatar=(name,i)=>FACES[name]||`<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="${HUE[i%3]}"/><text x="50" y="68" font-size="50" font-weight="700" text-anchor="middle" fill="#fff6e6">${esc([...name][0]||'?').toUpperCase()}</text></svg>`;
-const bar=p=>`<div class="bar" style="--cut:${100/V.n+.8}%"><i style="width:${Math.min(100,p/1.2)}%"></i></div><b>${p}</b>`;
+const bar=p=>`<div class="bar" style="--cut:${V.n===3?34.1:50.8}%"><i style="width:${Math.min(100,p/1.2)}%"></i></div><b>${p}</b>`;
 function draw(){
   const v=V;if(!v)return;const t=v.trump,over=v.phase==='over',mine=!over&&v.phase!=='show'&&v.turn===0,T=v.pile[v.pile.length-1]||[];
   sel=sel.filter(c=>v.hand.includes(c));
-  $('opps').className='n'+v.n;document.querySelector('main').className=v.n===3?'three':'';
+  $('opps').className='n'+v.n;document.querySelector('main').className=v.n===3?'three':v.n===4?'three four':'';
   $('opps').innerHTML=Array.from({length:v.n-1},(_,k)=>k+1).map(i=>`<div class="who ${!over&&v.phase!=='show'&&v.turn===i?'turn':''}">${avatar(v.names[i],i)}
-    <div class="id"><strong>${esc(v.names[i])}</strong> <span>Jarima ${v.pen[i]}</span>${over?`<div class="sc">${bar(v.pts[i])}</div>`:''}</div>
+    <div class="id"><strong>${esc(v.names[i])}</strong> <span>${v.n===4?i===2?'Sherik':'Raqib':'Jarima '+v.pen[i]}</span>${over?`<div class="sc">${bar(v.pts[i])}</div>`:''}</div>
     <div class="bot" role="img" aria-label="${v.counts[i]} ta karta">${BACK.repeat(v.counts[i])}</div>
     <p class="say">${esc(v.off[i]?'Aloqa uzildi...':v.say[i])}</p></div>`).join('');
-  $('mine').innerHTML=(over?`<div class="sc">${bar(v.pts[0])}</div>`:'<span>Sening kartalaring</span>')+`<span>Jarima ${v.pen[0]} / ${LIMIT}</span>`;
+  $('mine').innerHTML=(over?`<div class="sc">${bar(v.pts[0])}</div>`:'<span>Sening kartalaring</span>')+`<span>${v.n===4?`Jarima: biz ${v.pen[0]}, ular ${v.pen[1]}`:`Jarima ${v.pen[0]} / ${LIMIT}`}</span>`;
   $('deck').innerHTML=v.left?face(v.shown,'shown')+(v.left>1?BACK:'')+`<p>Kolodada ${v.left} ta</p>`:`<svg class="suit" viewBox="0 0 20 20" role="img" aria-label="Zot ${SG[t]}"><path d="${SP[t]}" fill="${COL[t]}"/></svg><p>Zot. Koloda<br>tugadi</p>`;
-  const pop=c=>seen.has(c)?'':'pop',off=Math.min(.42,.72/Math.max(1,v.pile.length-1));
+  const pop=c=>seen.has(c)?'':'pop',off=Math.min(.5,.8/Math.max(1,v.pile.length-1));
   const lost=v.pen.map((x,i)=>x>=LIMIT?i:-1).filter(i=>i>=0);
-  if(over){const draw=v.fines.every(x=>!x);
-    const h=lost.length?lost.includes(0)?'Partiyani yutqazding':'Partiyani yutding!':draw?'Durang':v.fines[0]?'Yutqazding':'Yutding!';
-    $('table').innerHTML=`<div id="end"><h2>${h}</h2><table><tr><th></th><th>Ochko</th><th>Jarima</th></tr>${v.names.map((x,i)=>`<tr><td>${i?esc(x):'Sen'}</td><td>${v.pts[i]}</td><td>${v.fines[i]?'+'+v.fines[i]:'0'}</td></tr>`).join('')}</table>${lost.length?`<p>${lost.map(i=>i?esc(v.names[i]):'Sen').join(', ')} 24 ga yetdi</p>`:''}${isGuest()?"<p>Keyingi qo'lni stol egasi boshlaydi</p>":`<button class="go" id="again">${lost.length?'Yangi partiya':"Keyingi qo'l"}</button>`}</div>`}
-  else $('table').innerHTML=`<div class="cols n${T.length}">${T.map((_,i)=>`<div class="pair" style="height:calc(var(--h)*${1.06+off*(v.pile.length-1)})">${v.pile.map((w,j)=>w[i]===undefined?'':face(w[i],pop(w[i])).replace('<span',`<span style="top:calc(var(--h)*${off*j});left:${j%2*6}px;rotate:${j%2*4}deg"`)).join('')}</div>`).join('')}</div>`
-    +(v.tosses.length?`<div class="toss">${v.tosses.map(x=>`<div><small>${x.p?esc(v.names[x.p]):'Sen'} tashladi</small><div>${x.cs.map(c=>face(c,pop(c))).join('')}</div></div>`).join('')}</div>`:'');
-  $('hand').innerHTML=[...v.hand].sort((a,b)=>(suit(a)===t)-(suit(b)===t)||a-b).map(c=>`<button class="c ${sel.includes(c)?'on':''} ${pop(c)}" data-c="${c}" aria-pressed="${sel.includes(c)}" aria-label="${RN[rank(c)]} ${SG[suit(c)]}" ${mine?'':'aria-disabled="true"'}>${art(c)}</button>`).join('');
+  if(over){const four=v.n===4,pl=four?'lar':'',rows=four?[[0,`Sen va ${esc(v.names[2])}`],[1,`${esc(v.names[1])} va ${esc(v.names[3])}`]]:v.names.map((x,i)=>[i,i?esc(x):'Sen']),draw=v.fines.every(x=>!x);
+    const h=lost.length?lost.includes(0)?'Partiyani yutqazding'+pl:'Partiyani yutding'+pl+'!':draw?'Durang':v.fines[0]?'Yutqazding'+pl:'Yutding'+pl+'!';
+    $('table').innerHTML=`<div id="end"><h2>${h}</h2><table><tr><th></th><th>Ochko</th><th>Jarima</th></tr>${rows.map(([i,x])=>`<tr><td>${x}</td><td>${v.pts[i]}</td><td>${v.fines[i]?'+'+v.fines[i]:'0'}</td></tr>`).join('')}</table>${lost.length?`<p>${rows.filter(([i])=>lost.includes(i)).map(x=>x[1]).join(', ')}: jarima 24 ga yetdi</p>`:''}${isGuest()?"<p>Keyingi qo'lni stol egasi boshlaydi</p>":`<button class="go" id="again">${lost.length?'Yangi partiya':"Keyingi qo'l"}</button>`}</div>`}
+  else $('table').innerHTML=`<div class="cols">${T.map((_,i)=>`<div class="pair" style="height:calc(var(--h)*${1.06+off*(v.pile.length-1)})">${v.pile.map((w,j)=>w[i]===undefined?'':face(w[i],pop(w[i])).replace('<span',`<span style="top:calc(var(--h)*${off*j});left:${j%2*6}px;rotate:${j%2*4}deg"`)).join('')}</div>`).join('')}</div>`
+    +(v.tosses.length?`<div class="toss">${[...new Set(v.tosses.map(x=>x.p))].map(p=>`<div><small>${p?esc(v.names[p])+' yotdi':'Sen yotding'}</small><div>${v.tosses.filter(x=>x.p===p).flatMap(x=>x.cs).map(c=>face(c,pop(c))).join('')}</div></div>`).join('')}</div>`:'');
+  $('hand').innerHTML=[...v.hand].sort((a,b)=>(suit(a)===t)-(suit(b)===t)||a-b).map(c=>`<button class="c ${sel.includes(c)?'on':''} ${pop(c)} ${suit(c)===t?'z':''}" data-c="${c}" aria-pressed="${sel.includes(c)}" aria-label="${RN[rank(c)]} ${SG[suit(c)]}" ${mine?'':'aria-disabled="true"'}>${art(c)}</button>`).join('');
   seen=new Set([...v.hand,...v.pile.flat(),...v.tosses.flatMap(x=>x.cs)]);
   let m='';
   if(!over){const who=esc(v.names[v.turn]);
     if(v.phase==='show')m=`<p>${v.last?`Kartalarni ${esc(v.names[v.last])} oladi`:'Kartalarni sen olasan'}</p>`;
     else if(!mine)m=`<p>${v.off[v.turn]?`${who} bilan aloqa uzildi, kutyapmiz...`:FACES[v.names[v.turn]]?who+" o'ylayapti...":who+'ning navbati'}</p>`;
     else if(v.phase==='lead')m=`<p>${sel.length?'':v.burra===0?'Burra! Zotlaringni tanla':v.group?'Sen yurasan. Bir mastdan karta tanla':'Sen yurasan. Bitta karta tanla'}</p><button class="go" data-a="lead" ${sel.length?'':'disabled'}>Yurish</button>${v.swap?`<button data-a="swap">Zotni almashtirish</button>`:''}`;
-    else{const k=T.length,full=sel.length===k,ok=canBeat(sel,T,t),more=v.leader===0,L=esc(v.names[v.last]);
-      m=`<p>${full?ok?'':"Bu bilan urib bo'lmaydi":more?`${L} urdi. Qaytarib urasanmi? ${k} ta karta tanla`:v.pile.length>1&&v.last===v.leader?`${L} qaytarib urdi. ${k} ta karta bilan ur yoki tashla`:`${k} ta karta bilan ur yoki tashla`}</p><button class="go" data-a="beat" ${ok?'':'disabled'}>Urish</button>${more?'<button data-a="pass">Mayli, olsin</button>':`<button data-a="toss" ${full?'':'disabled'}>Tashlash</button>`}`}
+    else{const k=T.length,full=sel.length===k,ok=!v.lying&&canBeat(sel,T,t),more=v.leader===0,L=esc(v.names[v.last]);
+      m=v.lying?`<p>Sen yotgansan, endi faqat yotasan. ${k} ta karta tanla</p><button class="go" data-a="toss" ${full?'':'disabled'}>Yotish</button>`:`<p>${full?ok?'':"Bu bilan urib bo'lmaydi":more?`${L} urdi. Qaytarib urasanmi? ${k} ta karta tanla`:v.pile.length>1&&v.last===v.leader?`${L} qaytarib urdi. ${k} ta karta bilan ur yoki yot`:`${k} ta karta bilan ur yoki yot`}</p><button class="go" data-a="beat" ${ok?'':'disabled'}>Urish</button>${more?'<button data-a="pass">Mayli, olsin</button>':`<button data-a="toss" ${full?'':'disabled'}>Yotish</button>`}`}
   }
   $('msg').innerHTML=wait?'<p>Yuborilyapti...</p>':m}
 
@@ -294,8 +295,8 @@ function act(s,a){const g=G.g;if(!a||g.turn!==s||g.phase!=='lead'&&g.phase!=='re
     if(a.t==='swap'&&canSwap(g,s)){swap(g,s);say=bot?"Zotni oltilikka almashtirdim!":'Zotni almashtirdi'}
     else if(a.t==='lead'&&validLead(cs,g)){playLead(g,cs);say=bot?cs.length>1?`${cs.length} ta karta. Ura olasanmi?`:pick(["Mana, ur-chi!","Buni ko'r-chi.","Xo'sh, nima deysan?"]):'Yurdi'}
     else return false}
-  else if(a.t==='beat'&&canBeat(cs,top(g),g.trump)){const again=g.pile.length>1;playResp(g,cs,true);say=bot?again?'Yana urdim!':pick(["Urdim!","Bu meniki.","Mana senga!"]):again?'Yana urdi':'Urdi'}
-  else if(a.t==='toss'&&s!==g.leader&&cs.length===top(g).length){playResp(g,cs,false);say=bot?pick(["Mayli, olaver.","Tashladim.","Ura olmadim."]):'Tashladi'}
+  else if(a.t==='beat'&&!lying(g,s)&&canBeat(cs,top(g),g.trump)){const again=g.pile.length>1;playResp(g,cs,true);say=bot?again?'Yana urdim!':pick(["Urdim!","Bu meniki.","Mana senga!"]):again?'Yana urdi':'Urdi'}
+  else if(a.t==='toss'&&s!==g.leader&&cs.length===top(g).length){playResp(g,cs,false);say=bot?pick(["Mayli, olaver.","Yotdim.","Ura olmadim."]):'Yotdi'}
   else if(a.t==='pass'&&s===g.leader){playResp(g,[],false);say=bot?'Ol, seniki.':"To'xtadi"}
   else return false;
   G.say[s]=say;step();return true}
@@ -309,7 +310,7 @@ function step(){ // Holatni saqlash, hammaga yuborish va keyingi avtomatik qadam
     else if(seat.kind==='net'&&!seat.conn)timer=setTimeout(botPlay,20000,g.turn)}} // Uzilib qolgan o'yinchi o'rniga 20 soniyadan keyin kompyuter yuradi
 const matchOver=()=>G.pen.some(x=>x>=LIMIT);
 function finish(){const g=G.g;g.pts.forEach((_,p)=>G.pen[p]+=fine(g,p));if(matchOver())G.pen.forEach((x,p)=>{if(x<LIMIT)G.games[p]++});
-  G.say=G.seats.map((s,p)=>s.kind!=='bot'?'':even(g)?'Teng keldik!':fine(g,p)?pick(["Attang!","Barakalla, bolam!"]):"Tajriba-da, bolam!")}
+  G.say=G.seats.map((s,p)=>s.kind!=='bot'?'':even(g)?'Teng keldik!':fine(g,p)?'Attang!':g.n===4?'Yutdik!':"Tajriba-da, bolam!")}
 function nextHand(){if(G.g.phase!=='over')return;if(matchOver())G.pen=G.pen.map(()=>0);const f=Math.max(0,G.g.win);G.g=deal(opt,f,G.g.n);G.say=G.say.map(()=>'');if(G.seats[f].kind==='bot')G.say[f]='Endi men boshlayman.';burraSay();sel=[];seen=new Set();step()}
 function start(t){G=t;sel=[];seen=new Set();burraSay();step()}
 
@@ -341,7 +342,7 @@ async function host(code,seats){ // seats berilsa, o'yin davom etadi
         if(m.t==='hi'&&!seat){const id=String(m.id).slice(0,40),name=String(m.name||'').trim().slice(0,14)||'Mehmon';
           const old=x.seats.find(s=>s.kind==='net'&&s.id===id);
           if(old){seat=old;const was=old.conn;old.conn=c;if(was&&was!==c)was.close()}
-          else if(x.lobby&&x.seats.length<3){let nm=name,k=2;while(x.seats.some(s=>s.name===nm)||FACES[nm])nm=name.slice(0,12)+' '+k++;seat={kind:'net',id,name:nm,conn:c};x.seats.push(seat)}
+          else if(x.lobby&&x.seats.length<4){let nm=name,k=2;while(x.seats.some(s=>s.name===nm)||FACES[nm])nm=name.slice(0,12)+' '+k++;seat={kind:'net',id,name:nm,conn:c};x.seats.push(seat)}
           else{tell(c,{t:'no',why:x.lobby?"Stol to'lgan":"O'yin boshlanib ketgan"});return}
           seat.at=Date.now();x.lobby?castLobby():step()}
         else if(!seat)return;
@@ -360,12 +361,12 @@ async function join(code){
     p.on('open',()=>{const c=x.conn=p.connect(PRE+code,{reliable:true,serialization:'json'});
       c.on('open',()=>tell(c,{t:'hi',id:ME.id,name:ME.name}));
       c.on('data',m=>{if(net!==x||x.conn!==c||!m)return;x.at=Date.now();x.in=true;SS('burraRoom',code);
-        if(m.t==='lobby'){x.names=(Array.isArray(m.names)?m.names:[]).slice(0,3).map(n=>String(n).slice(0,14));x.note='';menu()}
+        if(m.t==='lobby'){x.names=(Array.isArray(m.names)?m.names:[]).slice(0,4).map(n=>String(n).slice(0,14));x.note='';menu()}
         else if(m.t==='v'){const v=clean(m.v);if(!v)return;if(!x.playing){x.playing=true;seen=new Set();sel=[];$('menu').close()}wait=false;V=v;draw()}
         else if(m.t==='no'||m.t==='bye'){x.dead=true;const why=m.t==='bye'?'Stol egasi chiqib ketdi':String(m.why).slice(0,60);quit();resume();menu(why)}});
       c.on('close',()=>{if(x.conn===c)again()})});
     p.on('error',e=>{if(net!==x||x.peer!==p)return;if(e.type==='peer-unavailable'&&!x.in){x.dead=true;quit();resume();menu('Bunday stol topilmadi. Kodni tekshir yoki stol egasi sahifani ochib turganini so\'ra')}else again()})};
-  x.beat=setInterval(()=>{if(x.dead)return;tell(x.conn,{t:'ping'});if(Date.now()-x.at>15000)again()},4000);
+  const t0=Date.now();x.beat=setInterval(()=>{if(x.dead)return;if(net===x&&!x.in&&Date.now()-t0>20000&&!x.slow){x.slow=true;x.note="Hali ulanib bo'lmadi, urinib turibmiz. Stol egasi bilan bitta Wi-Fi'ga ulanib ko'ringlar";menu()}tell(x.conn,{t:'ping'});if(Date.now()-x.at>15000)again()},4000);
   open()}
 // Do'stlar stolidan chiqqach, kompyuterga qarshi o'yinga qaytish
 function resume(){if(G.seats.some(s=>s.kind==='net'))G=solo(2);sel=[];seen=new Set();step()}
@@ -374,15 +375,15 @@ function menu(err=''){const d=$('menu'),b=$('mbody');
   if(net&&(net.lobby||net.role==='guest'&&!net.playing)){const h=net.role==='host',names=h?net.seats.map(s=>s.name):net.names,link=location.origin+location.pathname+'#'+net.code;
     b.innerHTML=`<h2>${h?'Sening stoling':'Stol '+esc(net.code)}</h2>${net.note?`<p>${esc(net.note)}</p>`:''}
     ${h&&net.ready?`<p>Do'stlaringga havolani yoki shu kodni yubor:</p><p class="code">${esc(net.code)}</p><div class="row"><button data-m="copy">Havolani nusxalash</button><a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Burra o'ynaymizmi?")}">Telegramda yuborish</a></div>`:''}
-    <ul class="seats">${[0,1,2].map(i=>`<li>${names[i]?avatar(names[i],i)+`<span>${esc(names[i])}${h&&!i?' (sen)':''}</span>`+(h&&net.seats[i].kind==='bot'?`<button data-m="kick" data-i="${i}">Olib tashlash</button>`:''):`<span class="empty">Bo'sh joy</span>`+(h&&i===names.length?'<button data-m="bot">Kompyuter qo\'shish</button>':'')}</li>`).join('')}</ul>
+    <ul class="seats">${[0,1,2,3].map(i=>`<li>${names[i]?avatar(names[i],i)+`<span>${esc(names[i])}${h&&!i?' (sen)':''}</span>`+(h&&net.seats[i].kind==='bot'?`<button data-m="kick" data-i="${i}">Olib tashlash</button>`:''):`<span class="empty">Bo'sh joy</span>`+(h&&i===names.length?'<button data-m="bot">Kompyuter qo\'shish</button>':'')}</li>`).join('')}</ul>${names.length===4?`<p>2 ga 2: <b>${esc(names[0])}</b> va <b>${esc(names[2])}</b>, <b>${esc(names[1])}</b> va <b>${esc(names[3])}</b> ga qarshi.</p>${h?'<button data-m="mates">Sheriklarni almashtirish</button>':''}`:''}
     ${h?`<div class="row"><button class="go" data-m="begin" ${names.length>1&&net.ready?'':'disabled'}>${names.length>1?names.length+' kishi bilan boshlash':'Yana kamida 1 kishi kerak'}</button><button data-m="leave">Stolni yopish</button></div>`:`<p>Stol egasi o'yinni boshlashini kut.</p><button data-m="leave">Chiqish</button>`}`}
   else{const hash=location.hash.slice(1).toUpperCase(),typed=$('m-code')?.value||(okCode(hash)?hash:'');
     b.innerHTML=`<h2>Kim bilan o'ynaysan?</h2>${err?`<p class="err">${esc(err)}</p>`:''}
     ${net?`<p>Hozir do'stlar stolidasan. Boshqa o'yin tanlasang, undan chiqasan.</p>`:''}
-    <h3>Kompyuterga qarshi</h3><div class="row"><button data-m="solo" data-n="2">${avatar('Bobo')}2 kishi: Bobo</button><button data-m="solo" data-n="3">${avatar('Bobo')}${avatar('Buvi')}3 kishi: Bobo va Buvi</button></div>
+    <h3>Kompyuterga qarshi</h3><div class="row"><button data-m="solo" data-n="2">${avatar('Bobo')}2 kishi: Bobo</button><button data-m="solo" data-n="3">${avatar('Bobo')}${avatar('Buvi')}3 kishi: Bobo va Buvi</button><button data-m="solo" data-n="4">${BOTS.map(n=>avatar(n)).join('')}4 kishi: 2 ga 2, sheriging Buvi</button></div>
     <h3>Do'stlar bilan</h3>${online?`<label for="m-name">Isming</label><input id="m-name" type="text" maxlength="14" autocomplete="nickname" value="${esc(ME.name)}">
     <div class="row"><button class="go" data-m="host">Stol ochish</button></div><label for="m-code">Yoki do'stingning stol kodi</label><div class="row"><input id="m-code" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" value="${esc(typed)}"><button data-m="join">Kirish</button></div>`
-    :"<p>Do'stlar bilan stol ochish o'yin internetda alohida manzilda turganda ishlaydi. Bu sahifada kompyuterga qarshi 2 yoki 3 kishilik o'ynasa bo'ladi.</p>"}
+    :"<p>Do'stlar bilan stol ochish o'yin internetda alohida manzilda turganda ishlaydi. Bu sahifada kompyuter bilan 2, 3 yoki 4 kishilik o'ynasa bo'ladi.</p>"}
     <p><button data-m="close">Yopish</button></p>`}
   if(!d.open&&!(net&&!net.lobby&&(net.role==='host'||net.playing)&&!err&&!menu.force))d.showModal();menu.force=false}
 const named=()=>{ME.name=$('m-name').value.trim().slice(0,14);if(!ME.name||FACES[ME.name]){menu('Avval ismingni yoz');$('m-name').focus();return false}SS('burraMe',ME);return true};
@@ -405,6 +406,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
     case'join':{const c=$('m-code').value.trim().toUpperCase();if(!named())break;if(!okCode(c)){menu("Kod 5 ta harf yoki raqamdan iborat");break}join(c);break}
     case'bot':net.seats.push({kind:'bot',name:BOTS.find(n=>!net.seats.some(s=>s.name===n))});castLobby();break;
     case'kick':net.seats.splice(+b.dataset.i,1);castLobby();break;
+    case'mates':net.seats.push(net.seats.splice(1,1)[0]);castLobby();break;
     case'begin':begin();break;
     case'leave':quit();resume();menu.force=true;menu();break;
     case'copy':navigator.clipboard.writeText(location.origin+location.pathname+'#'+net.code).then(()=>b.textContent='Nusxalandi',()=>b.textContent="Kodni qo'lda yubor")}});
