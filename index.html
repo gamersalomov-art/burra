@@ -68,6 +68,8 @@ select{font-family:inherit;font-size:16px;min-height:44px;border-radius:8px;bord
 .three{--w:min(24vw,12.6vh,104px);--h:calc(var(--w)*1.42);gap:6px}.three #mid{min-height:calc(var(--h)*1.6)}
 #opps.n4{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.n4 .who{gap:3px 6px;grid-template-columns:auto minmax(0,1fr)}.n4 .who .bot{grid-row:auto;grid-column:2}.n4 .who .id{grid-column:2;line-height:1.2}.n4 .who .say{grid-column:1/-1;font-size:14px;padding:4px 9px;min-height:29px}.n4 .face{width:clamp(38px,6.5vh,64px)}.n4 .id .sc{display:none}.n4 .id strong{display:block;font-size:16px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.n4 .id span{font-size:14px}
 .c.z{background:#ffe9a8}
+@media(max-width:700px){.three #mid{gap:6px 16px}.three #table{display:contents}.three .toss{grid-column:1/-1;flex-wrap:nowrap;gap:8px}.three .toss>div{flex:0 1 auto}.three .toss small{display:block;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.three .toss>div>div{gap:0}.three .toss .c{width:calc(var(--w)*.46);height:calc(var(--h)*.46)}.three .toss .c+.c{margin-left:calc(var(--w)*-.24)}}
+.n4 .who .say{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:701px){.n3 .who .say{grid-column:3;grid-row:1/span 2}.n3 .who{grid-template-columns:auto auto minmax(0,1fr)}.n3 .who .bot,.n3 .who .id{grid-column:2}}
 @media(max-width:560px){#hand{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -273,7 +275,7 @@ function draw(){
     <p class="say">${esc(v.off[i]?'Aloqa uzildi...':v.say[i])}</p></div>`).join('');
   $('mine').innerHTML=(over?`<div class="sc">${bar(v.pts[0])}</div>`:'<span>Sening kartalaring</span>')+`<span>${v.n===4?`Jarima: biz ${v.pen[0]}, ular ${v.pen[1]}`:`Jarima ${v.pen[0]} / ${LIMIT}`}</span>`;
   $('deck').innerHTML=v.left?face(v.shown,'shown')+(v.left>1?BACK:'')+`<p>Kolodada ${v.left} ta</p>`:`<svg class="suit" viewBox="0 0 20 20" role="img" aria-label="Zot ${SG[t]}"><path d="${SP[t]}" fill="${COL[t]}"/></svg><p>Zot. Koloda<br>tugadi</p>`;
-  const pop=c=>seen.has(c)?'':'pop',off=Math.min(.5,.8/Math.max(1,v.pile.length-1));
+  const pop=c=>seen.has(c)?'':'pop',off=Math.min(.45,.7/Math.max(1,v.pile.length-1));
   const lost=v.pen.map((x,i)=>x>=LIMIT?i:-1).filter(i=>i>=0);
   if(over){const four=v.n===4,pl=four?'lar':'',rows=four?[[0,`Sen va ${esc(v.names[2])}`],[1,`${esc(v.names[1])} va ${esc(v.names[3])}`]]:v.names.map((x,i)=>[i,i?esc(x):'Sen']),draw=v.fines.every(x=>!x);
     const h=lost.length?lost.includes(0)?'Partiyani yutqazding'+pl:'Partiyani yutding'+pl+'!':draw?'Durang':v.fines[0]?'Yutqazding'+pl:'Yutding'+pl+'!';
@@ -297,7 +299,7 @@ function act(s,a){const g=G.g;if(!a||g.turn!==s||g.phase!=='lead'&&g.phase!=='re
   const cs=Array.isArray(a.cs)?[...new Set(a.cs)].filter(c=>g.hands[s].includes(c)):[],bot=G.seats[s].kind==='bot';let say='';
   if(g.phase==='lead'){
     if(a.t==='swap'&&canSwap(g,s)){swap(g,s);say=bot?"Zotni oltilikka almashtirdim!":'Zotni almashtirdi'}
-    else if(a.t==='lead'&&validLead(cs,g)){playLead(g,cs);say=bot?cs.length>1?`${cs.length} ta karta. Ura olasanmi?`:pick(["Mana, ur-chi!","Buni ko'r-chi.","Xo'sh, nima deysan?"]):'Yurdi'}
+    else if(a.t==='lead'&&validLead(cs,g)){playLead(g,cs);say=bot?cs.length>1?`${cs.length} ta karta!`:pick(["Mana, ur-chi!","Buni ko'r-chi.","Xo'sh, nima deysan?"]):'Yurdi'}
     else return false}
   else if(a.t==='beat'&&!lying(g,s)&&canBeat(cs,top(g),g.trump)){const again=g.pile.length>1;playResp(g,cs,true);say=bot?again?'Yana urdim!':pick(["Urdim!","Bu meniki.","Mana senga!"]):again?'Yana urdi':'Urdi'}
   else if(a.t==='toss'&&s!==g.leader&&cs.length===top(g).length){playResp(g,cs,false);say=bot?pick(["Mayli, olaver.","Yotdim.","Ura olmadim."]):'Yotdi'}
